@@ -1,13 +1,11 @@
 import { useState, useEffect } from 'react';
 import Hero from './components/Hero';
 import About from './components/About';
-import Skills from './components/Skills';     
+import Skills from './components/Skills';
 import Projects from './components/Projects';
 import Languages from './components/Languages';
 import Contact from './components/Contact';
 import Navigation from './components/Navigation';
-import ThemeToggle from './components/ThemeToggle';
-import LanguageToggle from './components/LanguageToggle';
 
 function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
@@ -27,12 +25,15 @@ function App() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-500">
-      <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
-      <LanguageToggle language={language} toggleLanguage={toggleLanguage} />
 
-      {/* HERO */}
+      {/* HERO — tombol Theme + Language sekarang ada di dalam Hero */}
       <div id="hero">
-        <Hero language={language} />
+        <Hero
+          language={language}
+          toggleLanguage={toggleLanguage}
+          theme={theme}
+          toggleTheme={toggleTheme}
+        />
       </div>
 
       {/* ABOUT */}
@@ -40,12 +41,12 @@ function App() {
         <About language={language} />
       </div>
 
-      {/* SKILLS — tetap ada */}
+      {/* SKILLS */}
       <div id="skills">
         <Skills language={language} />
       </div>
 
-      {/* PROJECTS — section baru */}
+      {/* PROJECTS */}
       <div id="projects">
         <Projects language={language} />
       </div>
