@@ -28,21 +28,21 @@ const Projects = ({ language }: ProjectsProps) => {
           description:
             'Sistem manajemen apotek yang dibangun menggunakan React dan Next.js.',
           link: 'https://github.com/kristiansitinjak/Final-Project-1-Nauli-Farma',
-          image: '/public/projects/img1.jpg'
+          image: '/projects/img1.jpg'
         },
         {
           title: 'Website Himpunan Mahasiswa Teknologi Informasi',
           description:
             'Website resmi organisasi HIMATIF yang dibangun menggunakan Next.js.',
           link: 'https://github.com/AdrianoRafaelo/Himatif.git',
-          image: '/public/projects/img2.jpg'
+          image: '/projects/img2.jpg'
         },
         {
           title: 'Luminous Mobile Accessories',
           description:
             'Aplikasi mobile e-commerce sederhana untuk penjualan aksesoris.',
           link: 'https://github.com/kristiansitinjak/Mobile-accessories_shop-Luminous',
-          image: '/public/projects/img3.jpg'
+          image: '/projects/img3.jpg'
         }
       ]
     },
