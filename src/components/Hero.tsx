@@ -1,7 +1,4 @@
 import {
-  Code,
-  Mic,
-  PenLine,
   Instagram,
   Linkedin,
   MessageCircle,
@@ -34,31 +31,29 @@ const Hero = ({ language, toggleLanguage, theme, toggleTheme }: HeroProps) => {
   };
 
   return (
-    <section className="relative min-h-screen flex flex-col md:flex-row items-center justify-between px-6 md:px-20 lg:px-32 gap-12">
-
+    <section
+      id="hero"
+      className="relative min-h-screen flex flex-col md:flex-row items-center justify-between px-6 md:px-20 lg:px-32 pt-24 gap-12"
+    >
       {/* === LANGUAGE & THEME TOGGLE === */}
       <div className="absolute top-6 right-6 flex items-center gap-3">
 
-        {/* Language Button */}
         <button
           onClick={toggleLanguage}
           className="p-2 rounded-full bg-gray-900/40 dark:bg-gray-800/40
                      backdrop-blur-md border border-white/10
                      hover:bg-gray-900/60 dark:hover:bg-gray-700/60
                      transition-all duration-200 flex items-center justify-center"
-          aria-label="Toggle language"
         >
           <Languages className="w-4 h-4 text-white/80" />
         </button>
 
-        {/* Theme Button */}
         <button
           onClick={toggleTheme}
           className="p-2 rounded-full bg-gray-900/40 dark:bg-gray-800/40
                      backdrop-blur-md border border-white/10
                      hover:bg-gray-900/60 dark:hover:bg-gray-700/60
                      transition-all duration-200 flex items-center justify-center"
-          aria-label="Toggle theme"
         >
           {theme === "dark" ? (
             <Sun className="w-4 h-4 text-yellow-300" />
@@ -69,7 +64,7 @@ const Hero = ({ language, toggleLanguage, theme, toggleTheme }: HeroProps) => {
 
       </div>
 
-      {/* LEFT SIDE TEXT */}
+      {/* === LEFT TEXT === */}
       <div className="flex-1 text-left">
         <h2 className="text-2xl md:text-3xl font-light text-gray-500 dark:text-gray-300 mb-2">
           {content[language].greeting}
@@ -83,9 +78,8 @@ const Hero = ({ language, toggleLanguage, theme, toggleTheme }: HeroProps) => {
           {content[language].subtitle}
         </p>
 
-        {/* BADGES */}
+        {/* === BADGES === */}
         <div className="flex flex-wrap gap-4 mt-8">
-
           <div className="flex items-center gap-2 px-5 py-2 bg-gray-100 dark:bg-gray-800 rounded-full shadow-sm">
             <Globe className="w-5 h-5 text-purple-500" />
             <span className="text-gray-700 dark:text-gray-200 font-medium">
@@ -106,10 +100,9 @@ const Hero = ({ language, toggleLanguage, theme, toggleTheme }: HeroProps) => {
               Frontend Developer
             </span>
           </div>
-
         </div>
 
-        {/* SOCIAL ICONS */}
+        {/* === SOCIAL ICONS === */}
         <div className="flex gap-6 mt-10">
           <a
             href="https://www.instagram.com/aanstjk/"
@@ -145,7 +138,7 @@ const Hero = ({ language, toggleLanguage, theme, toggleTheme }: HeroProps) => {
         </div>
       </div>
 
-      {/* RIGHT SIDE PHOTO */}
+      {/* === RIGHT PHOTO === */}
       <div className="flex-1 flex justify-center md:justify-end">
         <div
           className="w-72 h-72 md:w-96 md:h-96 rounded-3xl overflow-hidden 

@@ -26,12 +26,15 @@ function App() {
   return (
     <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-500">
 
-      {/* HERO — tombol Theme + Language sekarang ada di dalam Hero */}
+      {/* NAVIGATION FIXED */}
+      <Navigation />
+
+      {/* HERO */}
       <div id="hero">
         <Hero
           language={language}
-          toggleLanguage={toggleLanguage}
           theme={theme}
+          toggleLanguage={toggleLanguage}
           toggleTheme={toggleTheme}
         />
       </div>
@@ -61,7 +64,6 @@ function App() {
         <Contact language={language} />
       </div>
 
-      <Navigation />
     </div>
   );
 }

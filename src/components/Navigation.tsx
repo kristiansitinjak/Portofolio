@@ -1,72 +1,86 @@
-import { ChevronDown } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
+import { Menu, X } from "lucide-react";
 
-const Navigation = () => {
-  const [currentSection, setCurrentSection] = useState(0);
-  const sections = ['hero', 'about', 'achievements', 'skills', 'languages', 'contact'];
+export default function Navigation() {
+  const [open, setOpen] = useState(false);
 
+  // Tutup menu ketika ukuran layar membesar (desktop)
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const index = sections.indexOf(entry.target.id);
-            if (index !== -1) {
-              setCurrentSection(index);
-            }
-          }
-        });
-      },
-      { threshold: 0.5 }
-    );
-
-    sections.forEach((section) => {
-      const element = document.getElementById(section);
-      if (element) observer.observe(element);
-    });
-
-    return () => observer.disconnect();
+    const handleResize = () => {
+      if (window.innerWidth >= 768) {
+        setOpen(false);
+      }
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  const scrollToNext = () => {
-    const nextIndex = Math.min(currentSection + 1, sections.length - 1);
-    const nextSection = document.getElementById(sections[nextIndex]);
-    nextSection?.scrollIntoView({ behavior: 'smooth' });
+  const navItems = [
+    { id: "home", label: "Home" },
+    { id: "about", label: "About" },
+    { id: "skills", label: "Skills" },
+    { id: "projects", label: "Projects" },
+    { id: "languages", label: "Tech" },
+    { id: "contact", label: "Contact" },
+  ];
+
+  const scrollTo = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+      setOpen(false);
+    }
   };
 
   return (
-    <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-50">
-      <div className="flex items-center gap-4 bg-white/80 dark:bg-gray-800/80 backdrop-blur-lg px-6 py-3 rounded-full shadow-2xl border border-gray-200 dark:border-gray-700">
-        <div className="flex gap-2">
-          {sections.map((section, index) => (
+    <nav className="fixed top-0 left-0 w-full z-50 bg-white/70 dark:bg-gray-900/70 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 px-4 md:px-10">
+      <div className="flex items-center justify-between h-16">
+
+        {/* LOGO */}
+        <h1 className="text-xl font-bold dark:text-white">
+          Portfolio
+        </h1>
+
+        {/* DESKTOP NAV */}
+        <div className="hidden md:flex gap-6">
+          {navItems.map((item) => (
             <button
-              key={section}
-              onClick={() => {
-                const element = document.getElementById(section);
-                element?.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                index === currentSection
-                  ? 'bg-gradient-to-r from-cyan-500 to-blue-500 dark:from-cyan-400 dark:to-blue-400 w-8'
-                  : 'bg-gray-300 dark:bg-gray-600 hover:bg-cyan-400 dark:hover:bg-cyan-300'
-              }`}
-              aria-label={`Go to ${section}`}
-            />
+              key={item.id}
+              onClick={() => scrollTo(item.id)}
+              className="text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition"
+            >
+              {item.label}
+            </button>
           ))}
         </div>
 
-        {currentSection < sections.length - 1 && (
-          <button
-            onClick={scrollToNext}
-            className="p-2 bg-gradient-to-r from-cyan-500 to-blue-500 dark:from-cyan-400 dark:to-blue-400 text-white rounded-full hover:scale-110 transition-transform duration-300 shadow-lg animate-bounce"
-            aria-label="Scroll to next section"
-          >
-            <ChevronDown className="w-4 h-4" />
-          </button>
-        )}
+        {/* MOBILE MENU BUTTON */}
+        <button
+          className="md:hidden text-gray-800 dark:text-gray-200"
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <X size={28} /> : <Menu size={28} />}
+        </button>
       </div>
-    </div>
-  );
-};
 
-export default Navigation;
+      {/* MOBILE NAV */}
+      <div
+        className={`md:hidden overflow-hidden transition-all duration-300 ${
+          open ? "max-h-60 py-3" : "max-h-0"
+        }`}
+      >
+        <div className="flex flex-col space-y-3">
+          {navItems.map((item) => (
+            <button
+              key={item.id}
+              onClick={() => scrollTo(item.id)}
+              className="text-left px-2 text-gray-700 dark:text-gray-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition"
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+      </div>
+    </nav>
+  );
+}
